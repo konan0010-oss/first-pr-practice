@@ -10,13 +10,17 @@ to_lower() {
 }
 
 reverse_string() {
-    printf '%s' "$1" | rev
+    local input="$1" reversed="" i
+    for (( i=${#input}-1; i>=0; i-- )); do
+        reversed+="${input:i:1}"
+    done
+    printf '%s' "$reversed"
 }
 
 is_palindrome() {
     local input clean reversed
     input="$1"
     clean=$(printf '%s' "$input" | tr '[:upper:]' '[:lower:]' | tr -d ' ')
-    reversed=$(printf '%s' "$clean" | rev)
+    reversed=$(reverse_string "$clean")
     [ "$clean" = "$reversed" ]
 }

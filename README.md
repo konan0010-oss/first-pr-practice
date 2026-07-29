@@ -23,6 +23,12 @@ reverse_string "hello" # olleh
 is_palindrome "Was it a car or a cat I saw" && echo "palindrome!"
 ```
 
+## Running tests
+
+```bash
+bash tests/test_strutils.sh
+```
+
 ## License
 
 MIT
